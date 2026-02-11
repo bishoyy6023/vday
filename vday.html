@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carine, Will You Be My Valentine? ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Quicksand', sans-serif;
+    overflow: hidden;
+    background: #e8687d;
+    min-height: 100vh;
+}
+
+/* Center container */
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    padding: 50px 60px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* Heading */
+h1 {
+    font-size: 2.8em;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    margin-bottom: 30px;
+    line-height: 1.3;
+}
+
+/* Buttons */
+button {
+    padding: 18px 40px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1.3em;
+    font-weight: 700;
+    border: none;
+    border-radius: 50px;
+    margin: 10px 15px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    letter-spacing: 0.5px;
+}
+
+#yesBtn {
+    background: linear-gradient(135deg, #ff4d6d, #ff6b8a);
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+}
+
+#yesBtn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 25px rgba(255, 77, 109, 0.6);
+}
+
+#noBtn {
+    background: white;
+    color: #e8687d;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+#noBtn:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+#noBtn.dodging {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+/* Second page */
+#page2 {
+    display: none;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    padding: 50px 60px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.message {
+    font-size: 2em;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    line-height: 1.5;
+    animation: fadeIn 2s ease forwards;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 24px;
+    animation: floatUp linear forwards;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+    .container {
+        width: 85vw;
+        padding: 30px 25px;
+        border-radius: 20px;
+        box-sizing: border-box;
+    }
+
+    h1 {
+        font-size: 1.6em;
+        margin-bottom: 20px;
+    }
+
+    button {
+        padding: 14px 28px;
+        font-size: 1em;
+        margin: 8px 10px;
+    }
+
+    .message {
+        font-size: 1.2em;
+    }
+
+    #page2 {
+        padding: 30px 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="container" id="page1">
+    <h1>Caroonaa! 💕<br>Will You Be My Valentine?<br><span style="font-size: 0.7em; font-weight: 500;">-Bishoy</span></h1>
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">No 🙈</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="container" id="page2">
+    <div class="message">
+        Ya Carooonaaa ya 7ayati! I Love you so much!<br>
+        I cant wait to spend V-Day with you! ❤️<br>
+        Be Prepared for lots of Love and funny moments!<br>
+        -Yours Truly, Bishoy
+    </div>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const page1 = document.getElementById("page1");
+const page2 = document.getElementById("page2");
+
+let mouseX = 0;
+let mouseY = 0;
+let dodging = false;
+let btnX, btnY, btnW, btnH;
+
+// Track mouse
+document.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+});
+
+// Track touch
+document.addEventListener("touchmove", (e) => {
+    mouseX = e.touches[0].clientX;
+    mouseY = e.touches[0].clientY;
+}, { passive: true });
+
+document.addEventListener("touchstart", (e) => {
+    mouseX = e.touches[0].clientX;
+    mouseY = e.touches[0].clientY;
+}, { passive: true });
+
+// Start dodging: pull button out of container and position absolutely
+function startDodging() {
+    const rect = noBtn.getBoundingClientRect();
+    btnX = rect.left;
+    btnY = rect.top;
+    btnW = noBtn.offsetWidth;
+    btnH = noBtn.offsetHeight;
+
+    document.body.appendChild(noBtn);
+    noBtn.classList.add("dodging");
+    noBtn.style.transform = `translate(${btnX}px, ${btnY}px)`;
+    dodging = true;
+    moveButton();
+}
+
+// Animation loop
+function animate() {
+    if (dodging) {
+        const btnCenterX = btnX + btnW / 2;
+        const btnCenterY = btnY + btnH / 2;
+        const distance = Math.hypot(mouseX - btnCenterX, mouseY - btnCenterY);
+
+        if (distance < 120) {
+            moveButton();
+        }
+    } else {
+        const rect = noBtn.getBoundingClientRect();
+        const btnCenterX = rect.left + rect.width / 2;
+        const btnCenterY = rect.top + rect.height / 2;
+        const distance = Math.hypot(mouseX - btnCenterX, mouseY - btnCenterY);
+
+        if (distance < 120) {
+            startDodging();
+        }
+    }
+
+    requestAnimationFrame(animate);
+}
+
+function moveButton() {
+    const maxX = window.innerWidth - btnW;
+    const maxY = window.innerHeight - btnH;
+
+    btnX = Math.random() * maxX;
+    btnY = Math.random() * maxY;
+
+    noBtn.style.transform = `translate(${btnX}px, ${btnY}px)`;
+}
+
+// YES button click
+yesBtn.addEventListener("click", () => {
+    page1.style.display = "none";
+    noBtn.style.display = "none";
+    page2.style.display = "block";
+    createHearts();
+});
+
+// Create floating hearts
+function createHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }, 300);
+}
+
+animate(); // start smooth no-button tracking
+</script>
+
+</body>
+</html>
